@@ -36,7 +36,7 @@
 <p>„Děkuju, Tibore. Jsi opravdový hrdina!“ řekl drak.</p>
 <p>„To nic nebylo,“ mávl rukou Tibor. „Stejně jsem šel jen na chvilku.“ Jenže už se usmíval a domů se mu najednou vůbec nechtělo.</p>
 <div class="ending"><strong>A tak se zrodil Tibor Statečný</strong><p>Fňukáček jen do chvíle, než někdo potřebuje pomoct. A pak? Pak zvládne i celý les. Jen mu to radši neříkejte předem.</p></div>
-</article><footer class="foot">Konec pohádky. Začátek další výpravy necháme na Tiborovi. 🐉<button class="hiddenFlower" id="secretFlower" type="button" aria-label="Otevřít tajný komiks" title="✿">✿</button></footer><div class="comicLayer" id="comicLayer" hidden>
+</article><footer class="foot">Konec pohádky. Začátek další výpravy necháme na Tiborovi. 🐉<button class="hiddenFlower" id="secretFlower" type="button" aria-label="Otevřít tajný komiks" title="✿">✿</button><button class="hiddenFlower" id="kociFlower" type="button" aria-label="Otevřít druhý tajný komiks" title="✿">✿</button></footer><div class="comicLayer" id="comicLayer" hidden>
 <section class="comicBook" role="dialog" aria-modal="true" aria-labelledby="comicTitle" tabindex="-1">
 <button class="comicClose" id="comicClose" type="button" aria-label="Zavřít komiks">×</button>
 <p class="comicEyebrow">Tajný případ z Boru u Tachova</p>
@@ -48,11 +48,28 @@
 <article class="comicPanel"><img src="assets/comic-tibor-3.webp" alt="Tibor opatrně pomáhá třem světluškám zamotaným ve větvích"><div class="comicCopy"><p class="comicCaption">3 · Záchranná výprava</p><p><span class="comicBubble">„Tamhle jsou! Uvízly ve větvích!“</span></p><p>Tibor jim pomohl ven a drak jim posvítil lucernou na cestu.</p></div></article>
 <article class="comicPanel"><img src="assets/comic-tibor-4.webp" alt="Tibor a drak se vracejí do Boru se zachráněnými světluškami"><div class="comicCopy"><p class="comicCaption">4 · Případ uzavřen</p><p><span class="comicBubble">„To byly světlušky, které hledaly slavnostní lampion!“</span></p><p>„Tak jsem se aspoň prošel. Teda… vyšetřoval.“ A Tibor se vrátil domů jako hrdina z Boru.</p></div></article>
 </div></section></div>
-</main><script>
+<div class="comicLayer" id="keyComicLayer" hidden>
+<section class="comicBook" role="dialog" aria-modal="true" aria-labelledby="keyComicTitle" tabindex="-1">
+<button class="comicClose" id="keyComicClose" type="button" aria-label="Zavřít komiks">×</button>
+<p class="comicEyebrow">Tajná výprava</p>
+<h2 class="comicTitle" id="keyComicTitle">Záhada starého klíče</h2>
+<p class="comicIntro">Čtyři stopy, jedno kolo a tajemství ukryté za kamennou branou.</p>
+<div class="comicGrid">
+<article class="comicPanel"><img src="assets/comic-koci-1.webp" alt="Muž u řeky pod mostem objevuje u stolku starý mosazný klíč"><div class="comicCopy"><p class="comicCaption">1 · Klíč u řeky</p><p><span class="comicBubble">„Tohle tu před chvílí nebylo…“</span></p><p>Na stolku pod mostem ležel klíč s vyrytým znakem kola.</p></div></article>
+<article class="comicPanel"><img src="assets/comic-koci-2.webp" alt="Muž na zeleném kole sleduje stopu drobných otisků podél moře"><div class="comicCopy"><p class="comicCaption">2 · Stopa na cestě</p><p><span class="comicBubble">„Tak kam mě vedeš?“</span></p><p>Klíč zacinkal na řídítkách a v písku se objevily malé stopy.</p></div></article>
+<article class="comicPanel"><img src="assets/comic-koci-3.webp" alt="Muž na tržišti nachází podobný klíč u stánku s košťaty, kamarád ukazuje k bráně"><div class="comicCopy"><p class="comicCaption">3 · Zpráva od košťatáře</p><p><span class="comicBubble">„Hledejte u staré brány!“</span></p><p>Na tržišti poznali stejný znak. Teď už věděli, kudy dál.</p></div></article>
+<article class="comicPanel"><img src="assets/comic-koci-4.webp" alt="Muž s kamarádem u řeky otevírají starou truhličku a nacházejí mapu"><div class="comicCopy"><p class="comicCaption">4 · Tajemství odhaleno</p><p><span class="comicBubble">„Mapa! A vede zpátky na tržiště.“</span></p><p>Uvnitř byla mapa další výpravy. „Tak pokračování příště!“</p></div></article>
+</div></section></div></main><script>
 const comicLayer=document.getElementById('comicLayer'),flowerButton=document.getElementById('secretFlower'),comicClose=document.getElementById('comicClose');
 flowerButton.addEventListener('click',()=>{comicLayer.hidden=false;document.body.style.overflow='hidden';comicClose.focus()});
 function closeComic(){comicLayer.hidden=true;document.body.style.overflow='';flowerButton.focus()}
 comicClose.addEventListener('click',closeComic);
+const keyComicLayer=document.getElementById('keyComicLayer'),keyFlower=document.getElementById('kociFlower'),keyComicClose=document.getElementById('keyComicClose');
+keyFlower.addEventListener('click',()=>{keyComicLayer.hidden=false;document.body.style.overflow='hidden';keyComicClose.focus()});
+function closeKeyComic(){keyComicLayer.hidden=true;document.body.style.overflow='';keyFlower.focus()}
+keyComicClose.addEventListener('click',closeKeyComic);
+keyComicLayer.addEventListener('click',e=>{if(e.target===keyComicLayer)closeKeyComic()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!keyComicLayer.hidden)closeKeyComic()});
 comicLayer.addEventListener('click',e=>{if(e.target===comicLayer)closeComic()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!comicLayer.hidden)closeComic()});
 document.getElementById('share').onclick=async()=>{const data={title:document.title,text:'Pohádka pro Tibora',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert('Odkaz je zkopírovaný. Pošli ho Tiborovi.')}}catch(e){}};
