@@ -34,6 +34,6 @@
 </article><footer class="foot">Konec pohádky. Začátek další výpravy necháme na Tiborovi. 🐉</footer>
 </main><script>
 const text=document.getElementById('pohadka').innerText;
-document.getElementById('read').onclick=()=>{if(!('speechSynthesis'in window)){alert('Přečítání nahlas tento prohlížeč nepodporuje.');return}if(speechSynthesis.speaking){speechSynthesis.cancel();return}const u=new SpeechSynthesisUtterance(text);u.lang='cs-CZ';speechSynthesis.speak(u)};
+document.getElementById('read').onclick=()=>{if(!('speechSynthesis'in window)){alert('Přečítání nahlas tento prohlížeč nepodporuje.');return}if(speechSynthesis.speaking){speechSynthesis.cancel();return}const u=new SpeechSynthesisUtterance(text);u.lang='cs-CZ';const czechVoice=speechSynthesis.getVoices().find(v=>/^cs(?:-|$)/i.test(v.lang));if(czechVoice)u.voice=czechVoice;speechSynthesis.speak(u)};
 document.getElementById('share').onclick=async()=>{const data={title:document.title,text:'Pohádka pro Tibora',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert('Odkaz je zkopírovaný. Pošli ho Tiborovi.')}}catch(e){}};
 </script></body></html>
