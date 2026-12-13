@@ -17,7 +17,7 @@
 <header class="hero">
 <img src="assets/tibor-a-drak.webp" alt="Tibor v červené kšiltovce potkává malého draka v lese">
 <div class="heroText"><div class="kicker">Jedna lesní výprava</div><h1>Tibor a drak,<br>kterému se nikam nechtělo</h1><p>Krátká pohádka o tom, že i největší dobrodružství může začít větou: „Já dneska nikam nejdu.“</p>
-<div class="actions"><button class="btn" id="read">▶ Přečíst nahlas</button><button class="btn alt" id="share">Poslat Tiborovi ↗</button></div></div>
+<div class="actions"><button class="btn" id="read">▶ Přečíst nahlas česky</button><button class="btn alt" id="share">Poslat Tiborovi ↗</button></div></div>
 </header>
 <article class="story" id="pohadka">
 <h2>O Tiborovi a jednom velmi líném drakovi</h2>
@@ -34,6 +34,6 @@
 </article><footer class="foot">Konec pohádky. Začátek další výpravy necháme na Tiborovi. 🐉</footer>
 </main><script>
 const text=document.getElementById('pohadka').innerText;
-document.getElementById('read').onclick=()=>{if(!('speechSynthesis'in window)){alert('Přečítání nahlas tento prohlížeč nepodporuje.');return}if(speechSynthesis.speaking){speechSynthesis.cancel();return}const u=new SpeechSynthesisUtterance(text);u.lang='cs-CZ';const czechVoice=speechSynthesis.getVoices().find(v=>/^cs(?:-|$)/i.test(v.lang));if(czechVoice)u.voice=czechVoice;speechSynthesis.speak(u)};
+document.getElementById('read').onclick=()=>{if(!('speechSynthesis'in window)){alert('Přečítání nahlas tento prohlížeč nepodporuje.');return}if(speechSynthesis.speaking){speechSynthesis.cancel();return}let finished=false;const sayCzech=()=>{const voice=speechSynthesis.getVoices().find(v=>/^cs(?:-|$)/i.test(v.lang));if(!voice)return false;const u=new SpeechSynthesisUtterance(text);u.lang='cs-CZ';u.voice=voice;u.rate=0.94;speechSynthesis.cancel();speechSynthesis.speak(u);finished=true;return true};if(!sayCzech()){const changed=()=>{if(sayCzech()){speechSynthesis.removeEventListener('voiceschanged',changed)}};speechSynthesis.addEventListener('voiceschanged',changed);setTimeout(()=>{speechSynthesis.removeEventListener('voiceschanged',changed);if(!finished)alert('V telefonu není dostupný český hlas. Zapněte ho v Nastavení → Obecná správa → Převod textu na řeč → Speech Services by Google → Instalovat hlasová data → Čeština. Potom stránku znovu načtěte.')},1800)}};
 document.getElementById('share').onclick=async()=>{const data={title:document.title,text:'Pohádka pro Tibora',url:location.href};try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(location.href);alert('Odkaz je zkopírovaný. Pošli ho Tiborovi.')}}catch(e){}};
 </script></body></html>
